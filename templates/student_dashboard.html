@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: linear-gradient(180deg, #d81b60, #8e24aa);
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 220px;
+            padding: 20px;
+            width: 100%;
+            background: #f4f6f8;
+            min-height: 100vh;
+        }
+
+        h2 {
+            color: #d81b60;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+        }
+
+        /* STAT BOX */
+        .stat-box {
+            background: linear-gradient(135deg, #d81b60, #8e24aa);
+            color: white;
+            text-align: center;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #d81b60;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #fce4ec;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="left">
+
+    <!-- ✅ LOGO -->
+    <img src="{{ url_for('static', filename='logo.png') }}" width="120" style="margin-bottom:20px;">
+
+    <h1>SCTI APP</h1>
+    <h3>Grade Management System</h3>
+    <p>Welcome back! Please login.</p>
+
+</div>
+
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>🎓 Student</h2>
+    <a href="/student_dashboard">🏠 Dashboard</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h2>Welcome, {{ student[0] }} 👋</h2>
+    <p><b>Section:</b> {{ student[1] }}</p>
+
+    <!-- AVERAGE -->
+    <div class="card stat-box">
+        <h3>📈 Your Average</h3>
+        <h1>{{ average or 0 }}</h1>
+    </div>
+
+    <!-- GRADES TABLE -->
+    <div class="card">
+        <h3>📊 Your Grades</h3>
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Score</th>
+            </tr>
+
+            {% for g in grades %}
+            <tr>
+                <td>{{ g[0] }}</td>
+                <td>{{ g[1] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

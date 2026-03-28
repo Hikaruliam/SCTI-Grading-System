@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subjects</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: linear-gradient(180deg, #d81b60, #8e24aa);
+            color: white;
+            padding-top: 20px;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* ACTIVE MENU (Subjects) */
+        .active {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 220px;
+            padding: 20px;
+            width: 100%;
+            background: #f4f6f8;
+            min-height: 100vh;
+        }
+
+        h2 {
+            color: #d81b60;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d81b60;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #d81b60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ad1457;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #d81b60;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #fce4ec;
+        }
+
+        .delete-btn {
+            background: #e53935;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .delete-btn:hover {
+            background: #c62828;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>System</h2>
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/students">👨‍🎓 Students</a>
+    <a href="/subjects" class="active">📚 Subjects</a>
+    <a href="/grades">📝 Grades</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <h2>📚 Subject Management</h2>
+
+    <!-- ADD SUBJECT -->
+    <div class="card">
+        <form method="POST">
+            <input type="text" name="name" placeholder="Enter Subject Name" required>
+            <button type="submit">Add Subject</button>
+        </form>
+    </div>
+
+    <!-- SUBJECT TABLE -->
+    <div class="card">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Subject Name</th>
+                <th>Action</th>
+            </tr>
+
+            {% for sub in subjects %}
+            <tr>
+                <td>{{ sub[0] }}</td>
+                <td>{{ sub[1] }}</td>
+                <td>
+                    <a href="/delete_subject/{{ sub[0] }}" class="delete-btn">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

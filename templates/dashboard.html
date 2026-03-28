@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: linear-gradient(180deg, #d81b60, #8e24aa);
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 220px;
+            padding: 20px;
+            width: 100%;
+            background: #f4f6f8;
+            min-height: 100vh;
+        }
+
+        h2 {
+            color: #d81b60;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+        }
+
+        /* STAT BOX */
+        .stat-box {
+            background: linear-gradient(135deg, #d81b60, #8e24aa);
+            color: white;
+            text-align: center;
+        }
+
+        /* BUTTON */
+        .button {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #d81b60;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .button:hover {
+            background: #ad1457;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>System</h2>
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/students">👨‍🎓 Students</a>
+    <a href="/subjects">📚 Subjects</a>
+    <a href="/grades">📝 Grades</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h2>Welcome, {{ user }} 👋</h2>
+
+    <!-- TOTAL STUDENTS -->
+    <div class="card stat-box">
+        <h3>👨‍🎓 Total Students</h3>
+        <h1>{{ student_count or 0 }}</h1>
+    </div>
+
+    <!-- SYSTEM OVERVIEW -->
+    <div class="card">
+        <h3>System Overview</h3>
+        <p>Manage students, subjects, and grades using the sidebar menu.</p>
+    </div>
+
+    <!-- NAVIGATION CARDS -->
+    <div class="card">
+        <h3>📚 Student Management</h3>
+        <p>Add and manage student records.</p>
+        <a href="/students" class="button">Open Students</a>
+    </div>
+
+    <div class="card">
+        <h3>📚 Subject Management</h3>
+        <p>Create and manage subjects.</p>
+        <a href="/subjects" class="button">Open Subjects</a>
+    </div>
+
+    <div class="card">
+        <h3>📝 Grading System</h3>
+        <p>Input and compute student grades.</p>
+        <a href="/grades" class="button">Open Grades</a>
+    </div>
+
+</div>
+
+</body>
+</html>
